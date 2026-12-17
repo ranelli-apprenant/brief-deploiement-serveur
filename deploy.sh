@@ -1,5 +1,16 @@
 #!/bin/bash
 
+# Création d'une copie temporaire pour éviter les modifications pendant l'exécution
+if [ "$DEPLOY_TEMP" != "true" ]; then
+    cp "$0" "$HOME/deploy-temp.sh"
+
+    # Suppression automatique du fichier temporaire à la fin
+    trap 'rm -f "$HOME/deploy-temp.sh"' EXIT
+    DEPLOY_TEMP=true bash "$HOME/deploy-temp.sh"
+
+    exit 0
+fi
+
 # Arrêt du script en cas d'erreur
 set -e 
 
