@@ -92,8 +92,12 @@ until curl -f -s http://127.0.0.1:7700/categories; do   # Boucle qui répère l'
     sleep 2 # Délais de 2 secondes avant de réessayer la boucle
     
 done
+
+echo "Application prête"
 curl -i http://127.0.0.1:7700/auth
 curl -f http://127.0.0.1:7700/categories
 
 # Nettoyage des images orphelines sans toucher aux volumes
 sudo docker image prune -f
+echo "Nettoyage des images orphelines fait"
+echo "Fin du script deploy"
