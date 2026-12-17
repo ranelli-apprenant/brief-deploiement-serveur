@@ -58,13 +58,13 @@ if [ ! -f ".env" ]; then     # "-f" vérifie l'existance d'un élément. Donc "!
     exit 1
 fi
 
-docker compose up -d --build
+sudo docker compose up -d --build
 
 # On redémarre Nginx pour prendre en compte default.conf
-docker compose restart nginx
+sudo docker compose restart nginx
 
-docker compose ps
-docker compose logs api
+sudo docker compose ps
+sudo docker compose logs api
 
 # Définition de variable pour des tentative de boucle
 TENTATIVE_MAX=15
@@ -86,4 +86,4 @@ curl -i http://127.0.0.1:7700/auth
 curl -f http://127.0.0.1:7700/categories
 
 # Nettoyage des images orphelines sans toucher aux volumes
-docker image prune -f
+sudo docker image prune -f
