@@ -18,7 +18,6 @@ BRANCH_GIT=$(git branch --show-current)
 if [ -d "$BRIEF_DIR/.git" ]; then   # Si le .git existe, on exécute les commandes suivantes
     cd "$BRIEF_DIR"
     echo "Vous vous trouvez dans le dossier du projet"
-    git pull
 else    # Si le projet n'existe pas sur la machine
     mkdir -p ~/apps && cd ~/apps # Crée le dossier app s'il n'existe pas et se déplace dedans
     echo "Création du dossier apps"
