@@ -26,7 +26,7 @@ jobs:
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
 
-          SSH_FINGERPRINT=$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')
+          SSH_FINGERPRINT=SHA256:iyafFeUq9ufsD+xBxuKBjq9GZO6jn/oKcoJH2EnxZQw
           echo "SSH_FINGERPRINT=$SSH_FINGERPRINT" >> "$GITHUB_ENV"
 
       - name: Deploy on VPS
